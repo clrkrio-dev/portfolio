@@ -1779,6 +1779,8 @@
 
   var projectGrid = document.getElementById("projectGrid");
 
+  var projectFilters = document.getElementById("projectFilters");
+
   var PROJECT_GITHUB_USER = "clrkrio-dev";
 
   var PROJECT_CACHE_KEY = "clrkrio-projects-v1";
@@ -1786,6 +1788,93 @@
   var PROJECT_CACHE_TTL = 60 * 60 * 1000;
 
   var PROJECT_EXCLUDED = ["personal-website", "clrkrio-dev"];
+
+  /* =====================================================
+     PROJECT CATEGORIES
+     Edit PROJECT_CATEGORY_MAP to move a repo between the
+     Self / School / Career filters. Keys are GitHub repo
+     names (case-insensitive); values must be one of the
+     three categories below. Repos not listed here fall
+     back to topic/name keywords, then "self".
+     ===================================================== */
+
+  var PROJECT_CATEGORY_LABELS = {
+    all: "All projects",
+    self: "Self projects",
+    school: "School projects",
+    career: "Career Projects",
+  };
+
+  var PROJECT_CATEGORY_MAP = {
+    "Self-Learning-Material-In-Python-Machine-Learning": "self",
+    Calculator: "self",
+    portfolio: "self",
+    "Paint-App-Project": "school",
+    "Student-Registration-Form---Python": "school",
+    "Attendance-Scheduling": "school",
+    "Local-Desk-System": "career",
+    "universe-database": "career",
+  };
+
+  var PROJECT_CATEGORY_KEYWORDS = {
+    school: [
+      "school",
+      "student",
+      "class",
+      "course",
+      "assignment",
+      "attendance",
+      "academic",
+      "thesis",
+    ],
+    career: [
+      "career",
+      "client",
+      "freelance",
+      "internship",
+      "professional",
+      "company",
+      "work",
+    ],
+    self: ["self", "personal", "learning", "hobby", "portfolio"],
+  };
+
+  var allProjects = [];
+
+  var activeProjectFilter = "all";
+
+  function getProjectCategory(project) {
+    var name = (project.name || "").toLowerCase();
+
+    var mapped =
+      PROJECT_CATEGORY_MAP[project.name] ||
+      PROJECT_CATEGORY_MAP[name] ||
+      null;
+
+    if (mapped && PROJECT_CATEGORY_LABELS[mapped]) {
+      return mapped;
+    }
+
+    var topics = Array.isArray(project.topics) ? project.topics.join(" ") : "";
+
+    var text = (name + " " + topics + " " + (project.description || "")).toLowerCase();
+
+    var categories = ["school", "career", "self"];
+
+    for (var i = 0; i < categories.length; i += 1) {
+      var category = categories[i];
+
+      var words = PROJECT_CATEGORY_KEYWORDS[category];
+
+      for (var j = 0; j < words.length; j += 1) {
+        if (text.indexOf(words[j]) !== -1) {
+          return category;
+        }
+      }
+    }
+
+    return "self";
+  }
 
   function readProjectCache() {
     try {
@@ -2033,6 +2122,8 @@
 
     card.className = "proj-card";
 
+    card.setAttribute("data-category", getProjectCategory(project));
+
     var title = document.createElement("p");
 
     title.className = "proj-title";
@@ -2132,7 +2223,33 @@
     return card;
   }
 
-  function renderProjects(projects) {
+  function updateProjectFilterCounts() {
+    if (!projectFilters) {
+      return;
+    }
+
+    Array.prototype.forEach.call(
+      projectFilters.querySelectorAll(".proj-filter"),
+      function (button) {
+        var filter = button.getAttribute("data-filter");
+
+        var count =
+          filter === "all"
+            ? allProjects.length
+            : allProjects.filter(function (project) {
+                return getProjectCategory(project) === filter;
+              }).length;
+
+        var badge = button.querySelector(".proj-filter-count");
+
+        if (badge) {
+          badge.textContent = count;
+        }
+      },
+    );
+  }
+
+  function renderFilteredProjects() {
     if (!projectGrid) {
       return;
     }
@@ -2141,18 +2258,96 @@
 
     projectGrid.setAttribute("aria-busy", "false");
 
-    if (!projects.length) {
+    var visible =
+      activeProjectFilter === "all"
+        ? allProjects
+        : allProjects.filter(function (project) {
+            return getProjectCategory(project) === activeProjectFilter;
+          });
+
+    if (!visible.length) {
+      var label = PROJECT_CATEGORY_LABELS[activeProjectFilter];
+
       renderProjectStatus(
-        "No public repositories found yet.",
-        "View the GitHub profile ↗",
-        "https://github.com/" + PROJECT_GITHUB_USER,
+        activeProjectFilter === "all"
+          ? "No public repositories found yet."
+          : "No " + label.toLowerCase() + " yet.",
+        activeProjectFilter === "all"
+          ? "View the GitHub profile ↗"
+          : "View all projects ↗",
+        activeProjectFilter === "all"
+          ? "https://github.com/" + PROJECT_GITHUB_USER
+          : "#projects",
       );
+
+      if (activeProjectFilter !== "all") {
+        var resetLink = projectGrid.querySelector(".proj-status a");
+
+        if (resetLink) {
+          resetLink.removeAttribute("target");
+          resetLink.removeAttribute("rel");
+
+          resetLink.addEventListener("click", function (event) {
+            event.preventDefault();
+            setActiveProjectFilter("all");
+          });
+        }
+      }
 
       return;
     }
 
-    projects.forEach(function (project) {
+    visible.forEach(function (project) {
       projectGrid.appendChild(createProjectCard(project));
+    });
+  }
+
+  function renderProjects(projects) {
+    allProjects = projects;
+
+    if (projectFilters) {
+      projectFilters.hidden = projects.length === 0;
+    }
+
+    updateProjectFilterCounts();
+
+    renderFilteredProjects();
+  }
+
+  function setActiveProjectFilter(filter) {
+    if (!PROJECT_CATEGORY_LABELS[filter]) {
+      return;
+    }
+
+    activeProjectFilter = filter;
+
+    if (projectFilters) {
+      Array.prototype.forEach.call(
+        projectFilters.querySelectorAll(".proj-filter"),
+        function (tab) {
+          var isActive = tab.getAttribute("data-filter") === filter;
+
+          tab.classList.toggle("active", isActive);
+
+          tab.setAttribute("aria-pressed", isActive ? "true" : "false");
+        },
+      );
+    }
+
+    renderFilteredProjects();
+  }
+
+  if (projectFilters) {
+    projectFilters.addEventListener("click", function (event) {
+      var target = event.target;
+
+      var button = target && target.closest ? target.closest(".proj-filter") : null;
+
+      if (!button) {
+        return;
+      }
+
+      setActiveProjectFilter(button.getAttribute("data-filter"));
     });
   }
 

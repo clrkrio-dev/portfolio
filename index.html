@@ -46,7 +46,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="personal.css?v=2026-11-16-5" />
+    <link rel="stylesheet" href="personal.css?v=2026-12-02-1" />
   </head>
 
   <body>
@@ -932,6 +932,50 @@
           <p class="eyebrow">projects</p>
 
           <div
+            class="proj-filters"
+            id="projectFilters"
+            role="group"
+            aria-label="Filter projects by category"
+            hidden
+          >
+            <button
+              type="button"
+              class="proj-filter active"
+              data-filter="all"
+              aria-pressed="true"
+            >
+              All projects <span class="proj-filter-count">0</span>
+            </button>
+
+            <button
+              type="button"
+              class="proj-filter"
+              data-filter="self"
+              aria-pressed="false"
+            >
+              Self projects <span class="proj-filter-count">0</span>
+            </button>
+
+            <button
+              type="button"
+              class="proj-filter"
+              data-filter="school"
+              aria-pressed="false"
+            >
+              School projects <span class="proj-filter-count">0</span>
+            </button>
+
+            <button
+              type="button"
+              class="proj-filter"
+              data-filter="career"
+              aria-pressed="false"
+            >
+              Career Projects <span class="proj-filter-count">0</span>
+            </button>
+          </div>
+
+          <div
             class="proj-grid"
             id="projectGrid"
             aria-live="polite"
@@ -1184,6 +1228,6 @@
       </div>
     </footer>
 
-    <script src="personal.js?v=2026-11-16-11"></script>
+    <script src="personal.js?v=2026-12-02-1"></script>
   </body>
 </html>

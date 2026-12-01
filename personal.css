@@ -1926,6 +1926,116 @@ header.nav {
    PROJECTS
 ========================================================= */
 
+.proj-filters {
+  display: flex;
+
+  overflow-x: auto;
+
+  margin-bottom: 20px;
+
+  border: 1px solid var(--line);
+
+  border-radius: var(--radius-md);
+
+  background: var(--paper-raised);
+
+  scrollbar-width: none;
+}
+
+.proj-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.proj-filters[hidden] {
+  display: none;
+}
+
+.proj-filter {
+  position: relative;
+
+  flex: 1 0 auto;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 7px;
+
+  padding: 12px 16px;
+
+  border: 0;
+
+  border-right: 1px solid var(--line);
+
+  background: transparent;
+
+  color: var(--ink-soft);
+
+  font-family: var(--mono);
+
+  font-size: 12px;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.proj-filter:last-child {
+  border-right: 0;
+}
+
+.proj-filter::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 2px;
+
+  background: var(--signal);
+
+  transform: scaleX(0);
+
+  transform-origin: left;
+
+  transition: transform var(--transition);
+}
+
+.proj-filter:hover {
+  background: var(--signal-dim);
+
+  color: var(--ink);
+}
+
+.proj-filter.active {
+  color: var(--ink);
+}
+
+.proj-filter.active::after {
+  transform: scaleX(1);
+}
+
+.proj-filter-count {
+  color: var(--ink-soft);
+
+  opacity: 0.75;
+}
+
+.proj-filter.active .proj-filter-count {
+  color: var(--signal);
+
+  opacity: 1;
+}
+
 .proj-grid {
   display: grid;
 

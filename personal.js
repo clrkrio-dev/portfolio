@@ -1812,8 +1812,10 @@
     "Paint-App-Project": "school",
     "Student-Registration-Form---Python": "school",
     "Attendance-Scheduling": "school",
-    "Local-Desk-System": "career",
+    "Local-Desk-System": "self",
     "universe-database": "career",
+    "Enterprise-Hierarchical-Network-Infrastructure-Design-And-Simulation": "school",
+    "Multi-Router-Network-Topology": "school",
   };
 
   var PROJECT_CATEGORY_KEYWORDS = {
@@ -1846,10 +1848,21 @@
   function getProjectCategory(project) {
     var name = (project.name || "").toLowerCase();
 
-    var mapped =
-      PROJECT_CATEGORY_MAP[project.name] ||
-      PROJECT_CATEGORY_MAP[name] ||
-      null;
+    var mapped = null;
+
+    var mapKeys = Object.keys(PROJECT_CATEGORY_MAP);
+
+    for (var i = 0; i < mapKeys.length; i += 1) {
+      var normalizedKey = mapKeys[i].toLowerCase().replace(/[\s_-]+/g, "");
+
+      var normalizedName = name.replace(/[\s_-]+/g, "");
+
+      if (normalizedKey === normalizedName) {
+        mapped = PROJECT_CATEGORY_MAP[mapKeys[i]];
+
+        break;
+      }
+    }
 
     if (mapped && PROJECT_CATEGORY_LABELS[mapped]) {
       return mapped;

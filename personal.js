@@ -1792,10 +1792,11 @@
   /* =====================================================
      PROJECT CATEGORIES
      Edit PROJECT_CATEGORY_MAP to move a repo between the
-     Self / School / Career filters. Keys are GitHub repo
-     names (case-insensitive); values must be one of the
-     three categories below. Repos not listed here fall
-     back to topic/name keywords, then "self".
+     Self / School / Career / Certifications filters. Keys
+     are GitHub repo names (case-insensitive); values must
+     match a key in PROJECT_CATEGORY_LABELS. Repos not
+     listed here fall back to topic/name keywords, then
+     "self".
      ===================================================== */
 
   var PROJECT_CATEGORY_LABELS = {
@@ -1803,6 +1804,7 @@
     self: "Self projects",
     school: "School projects",
     career: "Career Projects",
+    certifications: "Certifications Projects",
   };
 
   var PROJECT_CATEGORY_MAP = {
@@ -1814,6 +1816,7 @@
     "Attendance-Scheduling": "school",
     "Local-Desk-System": "self",
     "universe-database": "career",
+    "worldcup-database": "certifications",
     "Enterprise-Hierarchical-Network-Infrastructure-Design-And-Simulation": "school",
     "Multi-Router-Network-Topology": "school",
   };
@@ -1837,6 +1840,14 @@
       "professional",
       "company",
       "work",
+    ],
+    certifications: [
+      "certification",
+      "certifications",
+      "certificate",
+      "certificates",
+      "badge",
+      "badges",
     ],
     self: ["self", "personal", "learning", "hobby", "portfolio"],
   };
@@ -1872,7 +1883,7 @@
 
     var text = (name + " " + topics + " " + (project.description || "")).toLowerCase();
 
-    var categories = ["school", "career", "self"];
+    var categories = ["school", "career", "certifications", "self"];
 
     for (var i = 0; i < categories.length; i += 1) {
       var category = categories[i];

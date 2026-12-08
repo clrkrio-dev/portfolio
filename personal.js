@@ -1817,6 +1817,9 @@
     "Local-Desk-System": "self",
     "universe-database": "career",
     "worldcup-database": "certifications",
+    "salon-appointment-scheduler": "certifications",
+    "periodic-table-database": "certifications",
+    "periodic-table": "certifications",
     "Enterprise-Hierarchical-Network-Infrastructure-Design-And-Simulation": "school",
     "Multi-Router-Network-Topology": "school",
   };

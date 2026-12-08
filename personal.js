@@ -1783,7 +1783,7 @@
 
   var PROJECT_GITHUB_USER = "clrkrio-dev";
 
-  var PROJECT_CACHE_KEY = "clrkrio-projects-v1";
+  var PROJECT_CACHE_KEY = "clrkrio-projects-v2";
 
   var PROJECT_CACHE_TTL = 60 * 60 * 1000;
 
@@ -1823,6 +1823,7 @@
 
   var PROJECT_CATEGORY_KEYWORDS = {
     school: [
+      "school project",
       "school",
       "student",
       "class",
@@ -1831,73 +1832,200 @@
       "attendance",
       "academic",
       "thesis",
+      "university",
+      "college",
     ],
     career: [
       "career",
+      "client project",
       "client",
       "freelance",
       "internship",
       "professional",
       "company",
-      "work",
+      "work project",
     ],
     certifications: [
+      "certification project",
+      "certifications project",
       "certification",
       "certifications",
       "certificate",
       "certificates",
+      "freecodecamp",
       "badge",
       "badges",
     ],
-    self: ["self", "personal", "learning", "hobby", "portfolio"],
+    self: ["personal project", "self project", "self", "personal", "learning", "hobby", "portfolio"],
   };
 
-  var allProjects = [];
+  function normalizeProjectCategory(value) {
+    var normalized = String(value || "")
+      .toLowerCase()
+      .trim()
+      .replace(/[\s_-]+/g, " ");
 
-  var activeProjectFilter = "all";
-
-  function getProjectCategory(project) {
-    var name = (project.name || "").toLowerCase();
-
-    var mapped = null;
-
-    var mapKeys = Object.keys(PROJECT_CATEGORY_MAP);
-
-    for (var i = 0; i < mapKeys.length; i += 1) {
-      var normalizedKey = mapKeys[i].toLowerCase().replace(/[\s_-]+/g, "");
-
-      var normalizedName = name.replace(/[\s_-]+/g, "");
-
-      if (normalizedKey === normalizedName) {
-        mapped = PROJECT_CATEGORY_MAP[mapKeys[i]];
-
-        break;
-      }
+    if (!normalized) {
+      return "";
     }
 
-    if (mapped && PROJECT_CATEGORY_LABELS[mapped]) {
-      return mapped;
+    if (PROJECT_CATEGORY_LABELS[normalized]) {
+      return normalized;
     }
 
-    var topics = Array.isArray(project.topics) ? project.topics.join(" ") : "";
+    if (
+      normalized === "certification" ||
+      normalized === "certificate" ||
+      normalized === "certifications" ||
+      normalized === "certification project" ||
+      normalized === "certification projects" ||
+      normalized === "certifications project" ||
+      normalized === "certifications projects" ||
+      normalized === "certificate project" ||
+      normalized === "certificate projects"
+    ) {
+      return "certifications";
+    }
 
-    var text = (name + " " + topics + " " + (project.description || "")).toLowerCase();
+    if (
+      normalized === "school" ||
+      normalized === "school project" ||
+      normalized === "school projects"
+    ) {
+      return "school";
+    }
 
-    var categories = ["school", "career", "certifications", "self"];
+    if (
+      normalized === "career" ||
+      normalized === "career project" ||
+      normalized === "career projects"
+    ) {
+      return "career";
+    }
 
-    for (var i = 0; i < categories.length; i += 1) {
-      var category = categories[i];
+    if (
+      normalized === "self" ||
+      normalized === "personal" ||
+      normalized === "self project" ||
+      normalized === "self projects" ||
+      normalized === "personal project" ||
+      normalized === "personal projects"
+    ) {
+      return "self";
+    }
 
-      var words = PROJECT_CATEGORY_KEYWORDS[category];
+    return "";
+  }
 
-      for (var j = 0; j < words.length; j += 1) {
-        if (text.indexOf(words[j]) !== -1) {
+  function getCategoryFromReadme(markdown) {
+    if (!markdown) {
+      return "";
+    }
+
+    var patterns = [
+      /<!--\s*project-category\s*:\s*([a-z\s_-]+?)\s*-->/i,
+      /(?:^|\n)\s*project-category\s*:\s*([a-z\s_-]+)/i,
+      /(?:^|\n)\s*category\s*:\s*([a-z\s_-]+)/i,
+    ];
+
+    for (var i = 0; i < patterns.length; i += 1) {
+      var match = markdown.match(patterns[i]);
+
+      if (match && match[1]) {
+        var category = normalizeProjectCategory(match[1]);
+
+        if (category && category !== "all") {
           return category;
         }
       }
     }
 
+    return "";
+  }
+
+  function getCategoryFromText(text) {
+    var source = String(text || "").toLowerCase();
+
+    if (!source) {
+      return "";
+    }
+
+    var categories = ["certifications", "school", "career", "self"];
+
+    for (var i = 0; i < categories.length; i += 1) {
+      var category = categories[i];
+      var words = PROJECT_CATEGORY_KEYWORDS[category] || [];
+
+      for (var j = 0; j < words.length; j += 1) {
+        if (source.indexOf(words[j]) !== -1) {
+          return category;
+        }
+      }
+    }
+
+    return "";
+  }
+
+  var allProjects = [];
+
+  var activeProjectFilter = "all";
+
+  function getMappedProjectCategory(project) {
+    var name = (project.name || "").toLowerCase();
+    var mapKeys = Object.keys(PROJECT_CATEGORY_MAP);
+
+    for (var i = 0; i < mapKeys.length; i += 1) {
+      var normalizedKey = mapKeys[i].toLowerCase().replace(/[\s_-]+/g, "");
+      var normalizedName = name.replace(/[\s_-]+/g, "");
+
+      if (normalizedKey === normalizedName) {
+        var mapped = normalizeProjectCategory(PROJECT_CATEGORY_MAP[mapKeys[i]]);
+
+        if (mapped && PROJECT_CATEGORY_LABELS[mapped]) {
+          return mapped;
+        }
+      }
+    }
+
+    return "";
+  }
+
+  function resolveProjectCategory(project) {
+    if (project && project.category && PROJECT_CATEGORY_LABELS[project.category]) {
+      return project.category;
+    }
+
+    var mapped = getMappedProjectCategory(project);
+
+    if (mapped) {
+      return mapped;
+    }
+
+    var readmeCategory = normalizeProjectCategory(project && project.readmeCategory);
+
+    if (readmeCategory && PROJECT_CATEGORY_LABELS[readmeCategory]) {
+      return readmeCategory;
+    }
+
+    var readmeHint = normalizeProjectCategory(project && project.readmeCategoryHint);
+
+    if (readmeHint && PROJECT_CATEGORY_LABELS[readmeHint]) {
+      return readmeHint;
+    }
+
+    var topics = Array.isArray(project && project.topics) ? project.topics.join(" ") : "";
+    var text = ((project && project.name) || "") + " " + topics + " " + ((project && project.description) || "");
+    var fromText = getCategoryFromText(text);
+
+    if (fromText && PROJECT_CATEGORY_LABELS[fromText]) {
+      return fromText;
+    }
+
     return "self";
+  }
+
+  function getProjectCategory(project) {
+    return resolveProjectCategory(project);
   }
 
   function readProjectCache() {
@@ -2000,7 +2128,7 @@
     return shortened.replace(/[.,;:!?]+$/, "") + "…";
   }
 
-  function fetchReadmeSummary(repoName) {
+  function fetchReadmeInfo(repoName) {
     var url =
       "https://api.github.com/repos/" +
       PROJECT_GITHUB_USER +
@@ -2016,13 +2144,19 @@
     })
       .then(function (response) {
         if (!response.ok) {
-          return "";
+          return { summary: "", category: "" };
         }
 
-        return response.text().then(summarizeReadme);
+        return response.text().then(function (markdown) {
+          return {
+            summary: summarizeReadme(markdown),
+            category: getCategoryFromReadme(markdown),
+            readmeCategoryHint: getCategoryFromText(markdown),
+          };
+        });
       })
       .catch(function () {
-        return "";
+        return { summary: "", category: "", readmeCategoryHint: "" };
       });
   }
 
@@ -2082,12 +2216,12 @@
 
         return Promise.all(
           selected.map(function (repo) {
-            return fetchReadmeSummary(repo.name).then(function (summary) {
-              return {
+            return fetchReadmeInfo(repo.name).then(function (readme) {
+              var project = {
                 name: repo.name,
                 title: prettyProjectName(repo.name),
                 description:
-                  summary ||
+                  readme.summary ||
                   repo.description ||
                   fallbackProjectDescription(repo.language),
                 url: repo.html_url,
@@ -2098,7 +2232,13 @@
                 stars: repo.stargazers_count || 0,
                 updated: repo.pushed_at || repo.updated_at,
                 homepage: repo.homepage || "",
+                readmeCategory: readme.category || "",
+                readmeCategoryHint: readme.readmeCategoryHint || "",
               };
+
+              project.category = resolveProjectCategory(project);
+
+              return project;
             });
           }),
         );

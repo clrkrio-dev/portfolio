@@ -1741,28 +1741,6 @@
   }
 
   /* =====================================================
-     INTEREST CARD ICON ANIMATION
-     ===================================================== */
-
-  var interestCards = document.querySelectorAll(".interest-card");
-
-  interestCards.forEach(function (card) {
-    card.addEventListener("mouseenter", function () {
-      var icon = card.querySelector(".interest-icon");
-
-      if (!icon) {
-        return;
-      }
-
-      icon.classList.remove("icon-animate");
-
-      void icon.offsetWidth;
-
-      icon.classList.add("icon-animate");
-    });
-  });
-
-  /* =====================================================
      LIVE GITHUB PROJECTS
      ===================================================== */
 
@@ -2724,37 +2702,6 @@
     });
   });
 
-  /* =====================================================
-     MOUSE PARALLAX FOR HERO GRAPHIC
-     ===================================================== */
-
-  var heroGraphic = document.querySelector(".hero-graphic");
-
-  if (
-    heroGraphic &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
-    document.addEventListener("mousemove", function (event) {
-      var x = (event.clientX / window.innerWidth - 0.5) * 6;
-
-      var y = (event.clientY / window.innerHeight - 0.5) * 6;
-
-      heroGraphic.style.transform = "translate(" + x + "px, " + y + "px)";
-    });
-  }
-
-  /* =====================================================
-     RESET PARALLAX WHEN REDUCED MOTION
-     ===================================================== */
-
-  window.addEventListener("resize", function () {
-    if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-      heroGraphic
-    ) {
-      heroGraphic.style.transform = "";
-    }
-  });
 })();
 
 /* =========================================================
@@ -2791,7 +2738,7 @@
   var connection = window.navigator.connection;
   var cores = window.navigator.hardwareConcurrency;
   var memory = window.navigator.deviceMemory;
-  var targetFps = 16;
+  var targetFps = 40;
 
   if (
     connection &&
@@ -2799,11 +2746,11 @@
       connection.effectiveType === "slow-2g" ||
       connection.effectiveType === "2g")
   ) {
-    targetFps = 8;
+    targetFps = 30;
   } else if ((cores && cores <= 2) || (memory && memory <= 2)) {
-    targetFps = 10;
+    targetFps = 30;
   } else if ((cores && cores <= 4) || (memory && memory <= 4)) {
-    targetFps = 12;
+    targetFps = 35;
   }
 
   var FRAME_MS = 1000 / targetFps;

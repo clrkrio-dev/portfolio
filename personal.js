@@ -1748,11 +1748,15 @@
 
   var projectFilters = document.getElementById("projectFilters");
 
+  var projectToggle = document.getElementById("projectToggle");
+
   var PROJECT_GITHUB_USER = "clrkrio-dev";
 
   var PROJECT_CACHE_KEY = "clrkrio-projects-v2";
 
   var PROJECT_CACHE_TTL = 60 * 60 * 1000;
+
+  var PROJECT_PREVIEW_LIMIT = 4;
 
   var PROJECT_EXCLUDED = ["personal-website", "clrkrio-dev"];
 
@@ -1939,6 +1943,8 @@
   var allProjects = [];
 
   var activeProjectFilter = "all";
+
+  var projectExpanded = false;
 
   function getMappedProjectCategory(project) {
     var name = (project.name || "").toLowerCase();
@@ -2399,6 +2405,23 @@
             return getProjectCategory(project) === activeProjectFilter;
           });
 
+    if (visible.length <= PROJECT_PREVIEW_LIMIT) {
+      projectExpanded = false;
+    }
+
+    if (projectToggle) {
+      projectToggle.hidden =
+        activeProjectFilter !== "all" ||
+        visible.length <= PROJECT_PREVIEW_LIMIT;
+      projectToggle.textContent = projectExpanded
+        ? "Show fewer projects"
+        : "Show all projects";
+      projectToggle.setAttribute(
+        "aria-expanded",
+        projectExpanded ? "true" : "false",
+      );
+    }
+
     if (!visible.length) {
       var label = PROJECT_CATEGORY_LABELS[activeProjectFilter];
 
@@ -2431,7 +2454,12 @@
       return;
     }
 
-    visible.forEach(function (project) {
+    var projectsToRender =
+      activeProjectFilter === "all" && !projectExpanded
+        ? visible.slice(0, PROJECT_PREVIEW_LIMIT)
+        : visible;
+
+    projectsToRender.forEach(function (project) {
       projectGrid.appendChild(createProjectCard(project));
     });
   }
@@ -2454,7 +2482,7 @@
     }
 
     activeProjectFilter = filter;
-
+    projectExpanded = false;
     if (projectFilters) {
       Array.prototype.forEach.call(
         projectFilters.querySelectorAll(".proj-filter"),
@@ -2469,6 +2497,13 @@
     }
 
     renderFilteredProjects();
+  }
+
+  if (projectToggle) {
+    projectToggle.addEventListener("click", function () {
+      projectExpanded = !projectExpanded;
+      renderFilteredProjects();
+    });
   }
 
   if (projectFilters) {

@@ -1062,6 +1062,8 @@ header.nav {
 }
 
 .avatar {
+  position: relative;
+
   width: 112px;
   height: 112px;
 
@@ -1070,16 +1072,55 @@ header.nav {
   border: 1.5px solid var(--warm);
 
   border-radius: 50%;
-
-  transition:
-    transform var(--transition),
-    box-shadow var(--transition);
 }
 
-.avatar:hover {
-  transform: translateY(-5px) rotate(2deg);
+.avatar::before {
+  content: "+";
 
-  box-shadow: 0 12px 30px var(--warm-dim);
+  position: absolute;
+  z-index: 1;
+  top: -7px;
+  left: calc(50% - 5px);
+
+  width: 10px;
+
+  color: var(--signal);
+
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+
+  transform-origin: 5px 63px;
+  animation: avatar-ascii-orbit 12s linear infinite;
+
+  pointer-events: none;
+}
+
+.avatar::after {
+  content: "";
+
+  position: absolute;
+  inset: -5px;
+
+  border: 1px dashed var(--signal);
+  border-radius: 50%;
+
+  animation: avatar-ascii-outline 18s linear infinite;
+
+  pointer-events: none;
+}
+
+@keyframes avatar-ascii-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes avatar-ascii-outline {
+  to {
+    transform: rotate(-360deg);
+  }
 }
 
 .avatar-inner {
@@ -2112,6 +2153,37 @@ header.nav {
   gap: 20px;
 
   counter-reset: project-card;
+}
+
+.proj-toggle {
+  display: block;
+
+  margin: 20px auto 0;
+  padding: 10px 16px;
+
+  border: 1px dashed var(--line);
+
+  background: transparent;
+  color: var(--signal);
+
+  font-family: var(--mono);
+  font-size: 12px;
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.proj-toggle[hidden] {
+  display: none;
+}
+
+.proj-toggle:hover {
+  background: var(--signal-dim);
+
+  color: var(--ink);
 }
 
 .proj-card {
@@ -4037,11 +4109,6 @@ footer {
     box-shadow: none;
   }
 
-  .avatar:hover {
-    transform: none;
-
-    box-shadow: none;
-  }
 }
 
 /* =========================================================

@@ -387,10 +387,10 @@
 
             <div class="about-text">
               <p>
-                Based in the Philippines, currently finishing a degree in
-                Information Technology while working on machine learning
-                projects that pair cleanly with real interfaces, not just
-                notebooks. I like the parts of engineering that sit between
+                Based in the Philippines, I am an Information Technology student
+                and aspiring machine learning engineer. I build machine
+                learning projects that pair cleanly with real interfaces, not
+                just notebooks. I enjoy engineering work that connects
                 disciplines: the model that needs a dashboard, the schema that
                 needs a story.
               </p>
@@ -1292,59 +1292,6 @@
           <p class="eyebrow">projects</p>
 
           <div
-            class="proj-filters"
-            id="projectFilters"
-            role="group"
-            aria-label="Filter projects by category"
-            hidden
-          >
-            <button
-              type="button"
-              class="proj-filter active"
-              data-filter="all"
-              aria-pressed="true"
-            >
-              All projects <span class="proj-filter-count">0</span>
-            </button>
-
-            <button
-              type="button"
-              class="proj-filter"
-              data-filter="self"
-              aria-pressed="false"
-            >
-              Self projects <span class="proj-filter-count">0</span>
-            </button>
-
-            <button
-              type="button"
-              class="proj-filter"
-              data-filter="school"
-              aria-pressed="false"
-            >
-              School projects <span class="proj-filter-count">0</span>
-            </button>
-
-            <button
-              type="button"
-              class="proj-filter"
-              data-filter="career"
-              aria-pressed="false"
-            >
-              Career Projects <span class="proj-filter-count">0</span>
-            </button>
-
-            <button
-              type="button"
-              class="proj-filter"
-              data-filter="certifications"
-              aria-pressed="false"
-            >
-              Certifications Projects <span class="proj-filter-count">0</span>
-            </button>
-          </div>
-
-          <div
             class="proj-grid"
             id="projectGrid"
             aria-live="polite"
@@ -1366,6 +1313,17 @@
               </p>
             </noscript>
           </div>
+
+          <button
+            type="button"
+            class="proj-toggle"
+            id="projectToggle"
+            aria-controls="projectGrid"
+            aria-expanded="false"
+            hidden
+          >
+            Show all projects
+          </button>
 
           <p class="proj-source">
             Live from

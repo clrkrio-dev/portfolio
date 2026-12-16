@@ -109,7 +109,7 @@
             <h1 class="hero-name">JOHN CLARKE BALLEGA</h1>
 
             <p class="hero-role">
-              aspiring machine learning engineer &amp; full-stack developer
+              aspiring machine learning engineer, data scientist &amp; full-stack developer
             </p>
 
             <p class="hero-bio">
@@ -136,8 +136,12 @@
             role="img"
             aria-labelledby="hero-network-title"
           >
-            <title id="hero-network-title">Animated ASCII neural network</title>
+            <title id="hero-network-title">Animated data science network</title>
             <defs>
+              <linearGradient id="hero-chart-glow" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#33509e" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#27b5a9" stop-opacity="0.04" />
+              </linearGradient>
               <path id="hero-wire-1" d="M40 40 L140 90" />
               <path id="hero-wire-2" d="M40 130 L140 90" />
               <path id="hero-wire-3" d="M40 220 L140 90" />
@@ -150,9 +154,46 @@
               <path id="hero-wire-10" d="M140 170 L240 200" />
             </defs>
 
+            <rect
+              class="ascii-chart-bg"
+              x="12"
+              y="30"
+              width="256"
+              height="210"
+              rx="12"
+              fill="url(#hero-chart-glow)"
+            />
+
+            <g class="ascii-chart-grid" aria-hidden="true">
+              <path d="M28 52V224M28 224H252" />
+              <path d="M28 180H252M28 136H252M28 92H252" />
+              <path d="M84 224V52M140 224V52M196 224V52" />
+            </g>
+
             <text class="ascii-caption" x="140" y="22" text-anchor="middle">
-              ML / NEURAL NETWORK
+              DATA SCIENCE / MODEL
             </text>
+
+            <path
+              class="ascii-trend"
+              d="M28 210 C72 198 94 162 140 144 C184 126 214 94 252 72"
+              fill="none"
+            />
+
+            <g class="ascii-scatter" aria-hidden="true">
+              <circle cx="38" cy="204" r="3" />
+              <circle cx="52" cy="192" r="3" />
+              <circle cx="70" cy="198" r="3" />
+              <circle cx="82" cy="170" r="3" />
+              <circle cx="101" cy="178" r="3" />
+              <circle cx="118" cy="158" r="3" />
+              <circle cx="136" cy="146" r="3" />
+              <circle cx="154" cy="128" r="3" />
+              <circle cx="174" cy="136" r="3" />
+              <circle cx="192" cy="112" r="3" />
+              <circle cx="216" cy="98" r="3" />
+              <circle cx="238" cy="78" r="3" />
+            </g>
 
             <g class="ascii-wires" aria-hidden="true">
               <text class="ascii-wire">
@@ -329,7 +370,7 @@
             </g>
 
             <text class="ascii-footer" x="140" y="248" text-anchor="middle">
-              $ model.forward()
+              $ predict(data)
             </text>
           </svg>
         </section>
@@ -530,26 +571,27 @@
                 aria-labelledby="craft-t5"
               >
                 <div class="craft-head">
-                  <span class="craft-tag">machine learning</span>
+                  <span class="craft-tag">data science / machine learning</span>
                   <span class="craft-idx">005</span>
                 </div>
 
                 <h3 class="craft-card-title" id="craft-t5">
-                  Machine<br />Learning
+                  Data Science &amp;<br />Machine Learning
                 </h3>
 
                 <p class="craft-desc">
-                  Models you can inspect, not just trust, from prepared data to
-                  training and evaluation.
+                  Turning raw data into clear insights and dependable models,
+                  from analysis and feature engineering to training and evaluation.
                 </p>
 
                 <ul class="craft-chips">
-                  <li>scikit-learn</li>
                   <li>Pandas</li>
                   <li>NumPy</li>
+                  <li>scikit-learn</li>
                   <li>PyTorch</li>
                   <li>Matplotlib</li>
-                  <li>Tensorflow</li>
+                  <li>Seaborn</li>
+                  <li>TensorFlow</li>
                 </ul>
 
                 <div class="craft-art" aria-hidden="true">
@@ -588,6 +630,9 @@
                   <li>Maven</li>
                   <li>Docker</li>
                   <li>Linux</li>
+                  <li>Claude</li>
+                  <li>OpenAI</li>
+                  <li>GitHub Copilot</li>
                 </ul>
 
                 <div class="craft-art" aria-hidden="true">
@@ -1485,7 +1530,7 @@
               <div>
                 <span class="k">role</span>
                 <span class="v">
-                  Machine Learning Engineer / Full-Stack Developer
+                  Machine Learning Engineer / Data Scientist / Full-Stack Developer
                 </span>
               </div>
 
@@ -1497,8 +1542,8 @@
               <div>
                 <span class="k">focus</span>
                 <span class="v">
-                  applied ML, data-driven interfaces, backend systems, frontend
-                  design
+                  data science, applied ML, data-driven interfaces, backend
+                  systems, frontend design
                 </span>
               </div>
 

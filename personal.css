@@ -165,19 +165,41 @@ a {
 
   pointer-events: none;
 
-  background-image: radial-gradient(circle, var(--line) 1px, transparent 1px);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
 
-  background-size: 30px 30px;
+  background-size:
+    60px 60px,
+    60px 60px;
+  background-position: 0 0;
+}
 
-  animation: bg-drift 90s linear infinite;
+.bg-field::before,
+.bg-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.bg-field::before {
+  background-image:
+    radial-gradient(circle, var(--signal) 0 1px, transparent 2px),
+    radial-gradient(circle, var(--sage) 0 1px, transparent 2px),
+    radial-gradient(circle, var(--warm) 0 1px, transparent 2px);
+  background-size:
+    280px 220px,
+    360px 300px,
+    440px 360px;
+  background-position:
+    20px 30px,
+    130px 160px,
+    260px 80px;
+  opacity: 0.28;
+  animation: bg-data-flow 36s linear infinite;
 }
 
 .bg-field::after {
-  content: "";
-
-  position: absolute;
-  inset: 0;
-
   background:
     radial-gradient(
       ellipse 480px 320px at 12% 8%,
@@ -188,36 +210,35 @@ a {
       ellipse 420px 300px at 88% 30%,
       var(--warm-dim),
       transparent 70%
-    ),
-    radial-gradient(
-      ellipse 460px 340px at 30% 92%,
-      var(--sage-dim),
-      transparent 70%
     );
-
-  animation: bg-glow 26s ease-in-out infinite;
+  animation: bg-atmosphere 22s ease-in-out infinite alternate;
 }
 
-@keyframes bg-drift {
+@keyframes bg-data-flow {
   from {
-    background-position: 0 0;
+    background-position:
+      20px 30px,
+      130px 160px,
+      260px 80px;
   }
 
   to {
-    background-position: 300px 300px;
+    background-position:
+      300px 250px,
+      -230px 460px,
+      700px -280px;
   }
 }
 
-@keyframes bg-glow {
-  0%,
-  100% {
-    opacity: 0.6;
-    transform: translate3d(0, 0, 0);
+@keyframes bg-atmosphere {
+  from {
+    transform: translate3d(-1.5%, 0, 0) scale(1);
+    opacity: 0.55;
   }
 
-  50% {
-    opacity: 1;
-    transform: translate3d(0, -14px, 0);
+  to {
+    transform: translate3d(1.5%, 1%, 0) scale(1.04);
+    opacity: 0.9;
   }
 }
 
@@ -902,6 +923,58 @@ header.nav {
 .hero-graphic {
   width: 100%;
   height: auto;
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--line) 82%, transparent);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--paper-raised) 82%, transparent);
+  box-shadow: var(--shadow-sm);
+}
+
+.hero-graphic .ascii-chart-bg {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.hero-graphic .ascii-chart-grid {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 0.7;
+  stroke-dasharray: 3 5;
+  opacity: 0.85;
+}
+
+.hero-graphic .ascii-trend {
+  stroke: var(--sage);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+  opacity: 0.9;
+  animation: ascii-trend-draw 3.2s ease-in-out infinite;
+}
+
+.hero-graphic .ascii-scatter {
+  fill: var(--signal);
+  opacity: 0.9;
+}
+
+.hero-graphic .ascii-scatter circle:nth-child(3n) {
+  fill: var(--warm);
+}
+
+.hero-graphic .ascii-scatter circle:nth-child(4n) {
+  fill: var(--sage);
+}
+
+@keyframes ascii-trend-draw {
+  0%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.55;
+  }
+
+  50% {
+    stroke-dashoffset: -24;
+    opacity: 1;
+  }
 }
 
 .hero-graphic .ascii-caption,
